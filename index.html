@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="carbon-calculator.css">
 </head>
 <body>
 <header class="site"><div class="in">
@@ -16,6 +17,7 @@
 <nav aria-label="เมนูหลัก">
 <a href="#topics">หัวข้อ</a>
 <a href="#about">เกี่ยวกับ</a>
+<a href="#calculator">คำนวณ</a>
 <a class="cta" href="#articles">บทความ</a>
 </nav>
 </div></header>
@@ -75,13 +77,7 @@
 </div>
 </section>
 
-<section class="topics" id="topics">
-<div class="wrap">
-<div class="head"><h2>Food System: From farm to table</h2><p>เริ่มจากภาพรวมของการผลิตอาหาร แล้วเจาะลึกรายละเอียดทีละขั้นตอน</p></div>
-<div class="grid4">
-<a class="topic a" href="sustainable-agriculture.html"><div class="ph"><img src="images/stage-1-production.jpg" alt="เกษตรกรในแปลงผัก" width="600" height="450" onerror="this.remove()" decoding="async"><span class="num">1</span></div><div class="body"><h3>การผลิต</h3><p>การเพาะปลูกและเลี้ยงสัตว์ ตั้งแต่ดิน น้ำ ไปจนถึงฟาร์ม</p><span class="more">อ่านเพิ่ม →</span></div></a>
-</div>
-</section>
+
 
 <section class="about" id="about">
 <div class="wrap"><div class="row">
@@ -92,7 +88,30 @@
 </div>
 </div></div>
 </section>
+<section class="calc" id="calculator">
+<div class="wrap">
+<div class="head"><h2>คำนวณ carbon footprint จากเศษอาหารที่เหลือทิ้ง</h2><p>กรอกปริมาณอาหารที่ทิ้งใน 1 สัปดาห์ แล้วดูว่าเทียบเป็นก๊าซเรือนกระจกเท่าไร</p></div>
+<div class="layout">
+<div class="inputs" id="cc-inputs"><noscript><p>ต้องเปิดใช้งาน JavaScript เพื่อใช้เครื่องคำนวณนี้</p></noscript></div>
+<aside class="result" aria-labelledby="cc-title">
+<h3 id="cc-title">ผลการคำนวณ</h3>
+<div aria-live="polite">
+<p class="cc-empty" id="cc-empty">กรอกปริมาณอาหารที่ทิ้งทางซ้าย เพื่อดูผล</p>
+<div id="cc-detail" hidden>
+<div class="cc-big"><span id="cc-week">0</span><small>kgCO₂e / สัปดาห์</small></div>
+<p class="cc-sub">ประมาณ <b id="cc-year">0</b> kgCO₂e ต่อปี หากทิ้งในปริมาณนี้ทุกสัปดาห์ · น้ำหนักอาหารที่ทิ้งรวม <b id="cc-weight">0</b> กก.</p>
+<ul class="cc-top" id="cc-top"></ul>
+<p class="cc-msg" id="cc-msg"></p>
+</div>
+</div>
+<button type="button" class="btn" id="cc-reset">ล้างข้อมูล</button>
+</aside>
+</div>
+<p class="cc-note"><strong>ข้อควรรู้:</strong> ตัวเลขนี้เป็นการประมาณคร่าว ๆ จากค่าเฉลี่ยทั่วโลก ปี 2010 ต่อน้ำหนักของอาหารสด/ดิบตามที่ผลิต ครอบคลุมช่วงการผลิตจนถึงร้านค้าเป็นหลัก ไม่รวมการปรุงอาหารและก๊าซมีเทนจากการย่อยสลายในหลุมฝังกลบ และอาหารปรุงสุกมีน้ำหนักต่างจากอาหารดิบ ค่าของเนื้อวัวในที่นี้เป็นของโคเนื้อ (เนื้อวัวจากฝูงโคนมมีค่าราว 33.3) ที่มา: Poore &amp; Nemecek (2018), <em>Science</em> 360(6392) จัดทำข้อมูลโดย <a href="https://ourworldindata.org/grapher/ghg-per-kg-poore">Our World in Data</a></p>
+</div>
+</section>
 </main>
 <footer><div class="wrap">© 2026 From farm to table · บล็อกความรู้เรื่องความยั่งยืนด้านอาหาร Managed by Nutcha Reuksirisupakorn</div></footer>
+<script src="carbon-calculator.js" defer></script>
 </body>
 </html>
