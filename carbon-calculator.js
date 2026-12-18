@@ -8,7 +8,7 @@
       { id: 'fruit', name: 'ผลไม้อื่น ๆ', f: 1.05 },
       { id: 'banana', name: 'กล้วย', f: 0.86 },
       { id: 'rice', name: 'ข้าว', f: 4.45 },
-      { id: 'bread', name: 'ขนมปัง/แป้งสาลี', f: 1.57 },
+      { id: 'bread', name: 'ขนมปัง', f: 1.57 },
       { id: 'tofu', name: 'เต้าหู้', f: 3.16 }
     ]},
     { title: 'นมและไข่', items: [
@@ -19,9 +19,9 @@
     { title: 'เนื้อสัตว์และอาหารทะเล', items: [
       { id: 'chicken', name: 'เนื้อไก่', f: 9.87 },
       { id: 'pork', name: 'เนื้อหมู', f: 12.31 },
-      { id: 'fish', name: 'ปลาเลี้ยง', f: 13.63 },
-      { id: 'shrimp', name: 'กุ้งเลี้ยง', f: 26.87 },
-      { id: 'beef', name: 'เนื้อวัว (โคเนื้อ)', f: 99.48 }
+      { id: 'fish', name: 'ปลา', f: 13.63 },
+      { id: 'shrimp', name: 'กุ้ง', f: 26.87 },
+      { id: 'beef', name: 'เนื้อวัว', f: 99.48 }
     ]}
   ];
 
@@ -87,7 +87,7 @@
     var top = items[0];
     var share = top.co2 / total * 100;
     var wshare = top.kg / weight * 100;
-    var msg = 'ตัวการหลักคือ ' + top.name + ' คิดเป็น ' + Math.round(share) + '% ของก๊าซเรือนกระจกทั้งหมด';
+    var msg = 'ตัวการหลักคือ ' + top.name + ' คิดเป็น ' + Math.round(share) + '% ของก๊าซเรือนกระจกจากอาหารที่ทิ้งสัปดาห์นี้';
     if (share - wshare >= 15) msg += ' ทั้งที่มีน้ำหนักเพียง ' + Math.round(wshare) + '% ของอาหารที่ทิ้ง';
     elMsg.textContent = msg;
   }
