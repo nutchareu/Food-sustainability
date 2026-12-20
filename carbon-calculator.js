@@ -8,7 +8,7 @@
       { id: 'fruit', name: 'ผลไม้อื่น ๆ', f: 1.05 },
       { id: 'banana', name: 'กล้วย', f: 0.86 },
       { id: 'rice', name: 'ข้าว', f: 4.45 },
-      { id: 'bread', name: 'ขนมปัง', f: 1.57 },
+      { id: 'bread', name: 'ขนมปัง/แป้งสาลี', f: 1.57 },
       { id: 'tofu', name: 'เต้าหู้', f: 3.16 }
     ]},
     { title: 'นมและไข่', items: [
@@ -19,11 +19,17 @@
     { title: 'เนื้อสัตว์และอาหารทะเล', items: [
       { id: 'chicken', name: 'เนื้อไก่', f: 9.87 },
       { id: 'pork', name: 'เนื้อหมู', f: 12.31 },
-      { id: 'fish', name: 'ปลา', f: 13.63 },
-      { id: 'shrimp', name: 'กุ้ง', f: 26.87 },
-      { id: 'beef', name: 'เนื้อวัว', f: 99.48 }
+      { id: 'fish', name: 'ปลาเลี้ยง', f: 13.63 },
+      { id: 'shrimp', name: 'กุ้งเลี้ยง', f: 26.87 },
+      { id: 'beef', name: 'เนื้อวัว (โคเนื้อ)', f: 99.48 }
     ]}
   ];
+
+  // ค่าสำหรับการเทียบเท่า
+  var GRID = 0.4750;               // kgCO2e/kWh — อบก. (TGO) Scope 2 ไฟฟ้า มีผลปี 2026
+  var CAR = 2.2327 / 12;           // kgCO2e/กม. = 2.2327 kgCO2e/ลิตรน้ำมันเบนซิน (อบก.) หาร 12 กม./ลิตร (ค่าสมมติ)
+  var AC_KW = 1;                   // สมมติแอร์ใช้ไฟ 1 กิโลวัตต์
+  var BKK_PTY = 150;               // ระยะกรุงเทพฯ–พัทยา ประมาณ 150 กม.
 
   var host = document.getElementById('cc-inputs');
   if (!host) return;
@@ -52,6 +58,10 @@
   var elMini = document.getElementById('cc-mini');
   var elEmpty = document.getElementById('cc-empty');
   var elDetail = document.getElementById('cc-detail');
+  var elKm = document.getElementById('cc-km');
+  var elBkk = document.getElementById('cc-bkk');
+  var elKwh = document.getElementById('cc-kwh');
+  var elAc = document.getElementById('cc-ac');
 
   function fmt(n) {
     var d = n >= 100 ? 0 : (n >= 10 ? 1 : 2);
@@ -77,6 +87,13 @@
     elYear.textContent = fmt(total * 52);
     elWeight.textContent = fmt(weight);
 
+    var km = total / CAR, kwh = total / GRID;
+    if (elKm) elKm.textContent = fmt(km);
+    if (elBkk) elBkk.textContent = km >= 75
+      ? ' (ประมาณ ' + fmt(Math.round(km / BKK_PTY * 10) / 10) + ' เท่าของระยะกรุงเทพฯ–พัทยา)' : '';
+    if (elKwh) elKwh.textContent = fmt(kwh);
+    if (elAc) elAc.textContent = fmt(kwh / AC_KW);
+
     items.sort(function (a, b) { return b.co2 - a.co2; });
     elTop.innerHTML = items.slice(0, 5).map(function (it) {
       var p = it.co2 / total * 100;
@@ -87,7 +104,7 @@
     var top = items[0];
     var share = top.co2 / total * 100;
     var wshare = top.kg / weight * 100;
-    var msg = 'ตัวการหลักคือ ' + top.name + ' คิดเป็น ' + Math.round(share) + '% ของก๊าซเรือนกระจกจากอาหารที่ทิ้งสัปดาห์นี้';
+    var msg = 'ตัวการหลักคือ ' + top.name + ' คิดเป็น ' + Math.round(share) + '% ของก๊าซเรือนกระจกทั้งหมด';
     if (share - wshare >= 15) msg += ' ทั้งที่มีน้ำหนักเพียง ' + Math.round(wshare) + '% ของอาหารที่ทิ้ง';
     elMsg.textContent = msg;
   }

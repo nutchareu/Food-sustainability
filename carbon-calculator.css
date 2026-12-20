@@ -20,6 +20,11 @@
 .cc-big small{font-size:1rem;font-weight:600;color:var(--lime);margin-left:6px}
 .cc-sub{margin-top:6px}
 .cc-sub b{color:#fff}
+.cc-compare{margin-top:18px;padding:16px 18px;background:rgba(255,255,255,.08);border-radius:18px}
+.cc-compare h4{font-family:"Prompt",sans-serif;color:#fff;font-size:1rem;margin-bottom:6px}
+.cc-compare ul{list-style:none;padding:0;display:grid;gap:8px;line-height:1.6}
+.cc-compare b{color:#fff;font-size:1.15rem}
+.cc-compare small{color:#cfe8b8}
 .cc-top{list-style:none;padding:0;margin:20px 0 12px;display:grid;gap:12px}
 .cc-row{display:flex;justify-content:space-between;gap:12px;font-size:.92rem}
 .cc-bar{height:10px;border-radius:999px;background:rgba(255,255,255,.15);margin-top:4px;overflow:hidden}
